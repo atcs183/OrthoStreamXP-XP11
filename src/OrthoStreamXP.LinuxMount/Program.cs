@@ -11,6 +11,11 @@ internal static class Program
 {
     private static int Main(string[] args)
     {
+        if (args.Contains("--help", StringComparer.Ordinal))
+        {
+            Console.WriteLine("Usage: orthostreamxp-linux --source PACKAGE --cache CACHE --mountpoint MOUNT [--provider esri,bing] [--quality balanced|sharp|ultra|extra] [--workers N] [--udp-port PORT]");
+            return 0;
+        }
         try
         {
             var options = Parse(args);
@@ -56,7 +61,6 @@ internal static class Program
                 case "--quality": quality = Value() switch { "balanced" => -2, "sharp" => -1, "ultra" => 0, "extra" => 1, var q => throw new ArgumentException($"Unknown quality '{q}'") }; break;
                 case "--workers": workers = int.Parse(Value(), CultureInfo.InvariantCulture); break;
                 case "--udp-port": udpPort = int.Parse(Value(), CultureInfo.InvariantCulture); break;
-                case "--help": throw new ArgumentException("Usage: orthostreamxp-linux --source PACKAGE --cache CACHE --mountpoint MOUNT [--provider esri,bing] [--quality balanced|sharp|ultra|extra] [--workers N] [--udp-port PORT]");
                 default: throw new ArgumentException($"Unknown option '{args[i]}'");
             }
         }
