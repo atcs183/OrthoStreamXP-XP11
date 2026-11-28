@@ -8,7 +8,7 @@ The upstream application targets Windows, WPF and WinFsp. Proton translates Wind
 
 Linux filesystems are case-sensitive while package paths from the Windows source were resolved case-insensitively. `SceneryRoots` now resolves existing source and cache components without case sensitivity on Linux, retaining native behavior on Windows.
 
-The Steam wrapper launches the service before the original `%command%`, waits for the host mount to be ready, and unmounts on game exit. The mounted host path is expected to be available to Proton via its `Z:` drive mapping. That mapping and XP11's actual reads remain unverified here because the current task runner rejects FUSE mounts.
+The Steam wrapper launches the service before the original `%command%`, waits for the host mount to be ready, and unmounts on game exit. The mounted host path is expected to be available to Proton via its `Z:` drive mapping. The user confirmed a FUSE mount, directory listing and unmount from a desktop terminal using an empty source. Proton's `Z:` mapping and XP11 reads of actual orthophoto files remain unverified; no Ortho4XP/AutoOrtho package was found in the installed scenery.
 
 ## Excluded XP12/Windows components
 
@@ -19,4 +19,4 @@ The Steam wrapper launches the service before the original `%command%`, waits fo
 
 ## License and validation
 
-The derivative remains GPL-3.0. The original license and notices remain in the repository; no imagery is distributed. The Linux service is published self-contained so users do not need a separate .NET runtime. Local self-contained Linux publish and GitHub Actions publish both succeeded. FUSE mounting, package reads through Proton, X-Plane 11 scenery load, imagery network traffic and flight behavior have not been runtime-verified in this environment.
+The derivative remains GPL-3.0. The original license and notices remain in the repository; no imagery is distributed. The Linux service is published self-contained so users do not need a separate .NET runtime. Local self-contained Linux publish and GitHub Actions publish both succeeded. FUSE mount/read of the empty root/unmount were confirmed by the user. Package reads through Proton, X-Plane 11 scenery loading, imagery network traffic and flight behavior remain unverified.

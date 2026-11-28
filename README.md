@@ -10,7 +10,7 @@ The existing WPF/WinFsp desktop application remains upstream code and is not inc
 - Linux x86-64, FUSE 3 (`libfuse3` and `fusermount3`), and an accessible `/dev/fuse`.
 - A compatible X-Plane 11 orthophoto scenery package, an imagery provider connection, and writable cache storage.
 
-FUSE must be permitted for your desktop user. The development runner used for this port denies mount requests, so this environment could compile the service but could not observe an actual mount. Proton runtime visibility therefore still needs confirmation on a normal desktop session.
+FUSE must be permitted for your desktop user. A mount was confirmed from the user's desktop terminal using an empty source: the service exposed its `terrain` and `textures` directories, and the mount was cleanly unmounted. The development runner itself denies mount requests. A compatible Ortho4XP/AutoOrtho source package was not found in the installed scenery, so real scenery reads and Proton visibility still need verification with such a package.
 
 ## Build
 
@@ -53,7 +53,7 @@ The wrapper mounts the package under `Custom Scenery`, waits for FUSE to report 
 - The Linux adapter is read-only to X-Plane; the streamer writes only to its configured cache.
 - The original Windows GUI, tray icon, built-in updater, and scenery-package builder are not part of this port.
 - The first release requires a pre-existing compatible XP11 scenery package and manual `scenery_packs.ini` configuration.
-- Runtime loading in X-Plane 11 through Proton has not been verified in this build environment. The mount service compiles; FUSE mount, Proton path visibility, XP11 scenery loading, imagery downloads, and in-flight texture reads remain unverified until run on the user's desktop.
+- FUSE mount and unmount were confirmed on the user's desktop using an empty source. Runtime loading of a compatible orthophoto package in X-Plane 11 through Proton, imagery downloads, and in-flight texture reads remain unverified; no Ortho4XP/AutoOrtho package was found in the installed scenery.
 
 ## License and attribution
 
