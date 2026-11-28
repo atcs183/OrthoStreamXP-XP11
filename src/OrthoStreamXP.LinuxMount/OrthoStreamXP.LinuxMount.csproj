@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+    <AssemblyName>orthostreamxp-linux</AssemblyName>
+    <RootNamespace>OrthoStreamXP</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="LTRData.FuseDotNet" Version="2.0.1" />
+    <PackageReference Include="SkiaSharp" Version="4.153.1" />
+    <PackageReference Include="SharpCompress" Version="0.50.10" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../OrthoStreamXP/Scenery/**/*.cs" Exclude="../OrthoStreamXP/Scenery/FileSystem/SceneryFileSystem.cs" LinkBase="Shared/Scenery" />
+    <Compile Include="../OrthoStreamXP/Textures/**/*.cs" LinkBase="Shared/Textures" />
+    <Compile Include="../OrthoStreamXP/Setup/Settings/**/*.cs" Exclude="../OrthoStreamXP/Setup/Settings/ConnectionTest.cs" LinkBase="Shared/Settings" />
+    <Compile Include="../OrthoStreamXP/Configuration/**/*.cs" LinkBase="Shared/Configuration" />
+    <Compile Include="../OrthoStreamXP/Setup/Installation/AppPaths.cs" Link="Shared/Installation/AppPaths.cs" />
+    <Compile Include="../OrthoStreamXP/Setup/Installation/LegacyNames.cs" Link="Shared/Installation/LegacyNames.cs" />
+    <Compile Include="../OrthoStreamXP/Setup/Packages/**/*.cs" LinkBase="Shared/Packages" />
+    <Compile Include="../OrthoStreamXP/Setup/Installation/SystemCheck.cs" Link="Shared/Installation/SystemCheck.cs" />
+    <Compile Include="../OrthoStreamXP/Setup/Installation/DesktopShell.cs" Link="Shared/Installation/DesktopShell.cs" />
+    <Compile Include="../OrthoStreamXP/Setup/Cache/**/*.cs" LinkBase="Shared/Cache" />
+    <Compile Include="../OrthoStreamXP/Infrastructure/**/*.cs" LinkBase="Shared/Infrastructure" />
+  </ItemGroup>
+</Project>
