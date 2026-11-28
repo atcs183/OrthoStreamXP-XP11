@@ -46,8 +46,11 @@ internal sealed class SceneryFuseOperations(SceneryOverlay overlay, TextureStrea
         {
             string path = FuseHelper.GetString(fileNamePtr);
             var items = overlay.List(VirtualPath.Parse(path));
-            entries = items.Select(item => new FuseDirEntry(item.Name,
-                0, 0, new FuseFileStat { st_mode = item is DirectoryInfo ? DirMode : FileEntryMode }));
+            var names = new List<(string Name, bool Directory)> { (".", true), ("..", true) };
+            names.AddRange(items.Select(item => (item.Name, item is DirectoryInfo)));
+            entries = names.Skip(checked((int)Math.Clamp(offset, 0, names.Count))).Select((item, index) =>
+                new FuseDirEntry(item.Name, offset + index + 1, 0,
+                    new FuseFileStat { st_mode = item.Directory ? DirMode : FileEntryMode }));
             return PosixResult.Success;
         }
         catch (Exception ex) { entries = []; return Failure(ex); }
