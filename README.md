@@ -7,7 +7,7 @@ The existing WPF/WinFsp desktop application remains upstream code and is not inc
 ## Requirements
 
 - X-Plane 11.50+ Windows build installed through Steam and started with Proton.
-- Linux x86-64, .NET 10 runtime, FUSE 3 (`libfuse3` and `fusermount3`), and an accessible `/dev/fuse`.
+- Linux x86-64, FUSE 3 (`libfuse3` and `fusermount3`), and an accessible `/dev/fuse`.
 - A compatible X-Plane 11 orthophoto scenery package, an imagery provider connection, and writable cache storage.
 
 FUSE must be permitted for your desktop user. The development runner used for this port denies mount requests, so this environment could compile the service but could not observe an actual mount. Proton runtime visibility therefore still needs confirmation on a normal desktop session.
@@ -16,17 +16,17 @@ FUSE must be permitted for your desktop user. The development runner used for th
 
 ```sh
 dotnet publish src/OrthoStreamXP.LinuxMount/OrthoStreamXP.LinuxMount.csproj \
-  -c Release -r linux-x64 --self-contained false -o publish/linux-x64
+  -c Release -r linux-x64 --self-contained true -o publish/linux-x64
 ```
 
-The build produces `orthostreamxp-linux.dll`. It runs on .NET 10 and uses the system's FUSE 3 library. GitHub Actions builds this Linux service for each push.
+The self-contained build produces the `orthostreamxp-linux` launcher and its runtime files; no separate .NET runtime install is needed. FUSE 3 remains a host dependency. GitHub Actions builds this Linux service for each push.
 
 ## Start the mount
 
 Keep the service running while X-Plane uses its mounted package:
 
 ```sh
-dotnet publish/linux-x64/orthostreamxp-linux.dll \
+./publish/linux-x64/orthostreamxp-linux \
   --source "/path/to/XP11-compatible-scenery-package" \
   --cache "$HOME/.cache/orthostreamxp-xp11" \
   --mountpoint "/path/to/X-Plane 11/Custom Scenery/OrthoStreamXP Streamed" \
@@ -42,7 +42,7 @@ Add `SCENERY_PACK Custom Scenery/OrthoStreamXP Streamed/` to `Custom Scenery/sce
 Install and build the service first, then use the wrapper below as the Steam launch option. Replace the example paths with your package, cache, and X-Plane install paths. Steam's `%command%` expands to the game's Proton command:
 
 ```text
-/path/to/OrthoStreamXP-XP11/tools/launch-xp11-proton.sh --dll /path/to/orthostreamxp-linux.dll --source /path/to/package --cache /path/to/cache --xplane-root "/path/to/X-Plane 11" -- %command%
+/path/to/OrthoStreamXP-XP11/tools/launch-xp11-proton.sh --app /path/to/orthostreamxp-linux --source /path/to/package --cache /path/to/cache --xplane-root "/path/to/X-Plane 11" -- %command%
 ```
 
 The wrapper mounts the package under `Custom Scenery`, waits for FUSE to report the mount ready, runs Steam's original launch command, then unmounts when the simulator exits. Keep the `SCENERY_PACK` entry present in `scenery_packs.ini` as described above.
